@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Good to see you, {{ session.get('name','there').split(' ')[0] }}<span class="gradient-text">.</span></h1><p class="muted mb-0">Your next opportunity starts with knowing your strengths.</p></div><a href="{{ url_for('analyze') }}" class="btn btn-dark rounded-pill px-4">Analyze my resume ↗</a></div>
+<div class="row g-3 mt-2">
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">SKILLS IDENTIFIED</div><div class="stat-number">{{ skills|length }}</div><div class="stat-foot">From your profile and resume</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">SAVED OPPORTUNITIES</div><div class="stat-number">{{ application_count }}</div><div class="stat-foot">Keep your applications organized</div></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-label">LATEST READINESS SCORE</div><div class="stat-number">{% if latest %}{{ latest['score'] }}<small>/100</small>{% else %}—{% endif %}</div><div class="stat-foot">{% if latest %}Based on your last resume analysis{% else %}Run your first resume analysis{% endif %}</div></div></div>
+</div>
+<div class="section-head mt-5"><div><div class="eyebrow">PERSONALIZED DISCOVERY</div><h3>Recommended opportunities</h3></div><a href="{{ url_for('jobs') }}">View all jobs →</a></div>
+<div class="row g-3">
+{% for item in recommendations %}
+<div class="col-lg-6"><div class="job-card h-100"><div class="d-flex justify-content-between"><span class="job-category">{{ item.job['category'] }}</span><span class="match-pill">{{ item.score }}% match</span></div><h5 class="mt-3">{{ item.job['title'] }}</h5><p class="muted small">{{ item.job['location'] }} · {{ item.job['level'] }}</p><p>{{ item.job['description'] }}</p><div class="skill-line">{% for skill in item.matched[:4] %}<span class="skill-chip">{{ skill }}</span>{% endfor %}{% if not item.matched %}<span class="muted small">Add skills to your profile to improve matching.</span>{% endif %}</div><form method="post" action="{{ url_for('save_job',job_id=item.job['id']) }}"><button class="btn btn-sm btn-outline-dark rounded-pill mt-3">＋ Save opportunity</button></form></div></div>
+{% else %}<div class="col-12"><div class="empty-state">No jobs available yet. Check back soon.</div></div>{% endfor %}
+</div>
+{% endblock %}

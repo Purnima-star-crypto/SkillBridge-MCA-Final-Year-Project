@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero row align-items-center g-5">
+ <div class="col-lg-7">
+  <div class="eyebrow"><span class="pulse"></span> CAREER INTELLIGENCE PLATFORM</div>
+  <h1>Turn your skills into your <span class="gradient-text">next opportunity.</span></h1>
+  <p class="hero-copy">A smarter career companion that reads your skills, reveals your gaps and connects you with roles where you can grow.</p>
+  <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-lime btn-lg rounded-pill px-4" href="{{ url_for('register') }}">Create free account <span class="ms-2">↗</span></a><a class="btn btn-outline-light btn-lg rounded-pill px-4" href="{{ url_for('login') }}">Explore demo</a></div>
+  <div class="hero-proof mt-4"><span>✦</span> Skill intelligence <span>✦</span> Role matching <span>✦</span> Career roadmap</div>
+ </div>
+ <div class="col-lg-5">
+  <div class="hero-panel">
+   <div class="panel-top"><span class="live-dot"></span> YOUR CAREER SNAPSHOT <span class="ms-auto">•••</span></div>
+   <div class="profile-mini"><div class="avatar">AK</div><div><b>Future-ready profile</b><small>Career growth workspace</small></div><span class="mini-tag">LIVE</span></div>
+   <div class="score-row"><div><small>SKILL READINESS</small><h2>78<span>/100</span></h2></div><div class="score-ring">78%</div></div>
+   <div class="progress-track"><div style="width:78%"></div></div>
+   <div class="mini-match"><div><b>Python Developer</b><small>Strong skill alignment</small></div><strong>86%</strong></div>
+   <div class="mini-match"><div><b>Data Analyst</b><small>2 skills to strengthen</small></div><strong>72%</strong></div>
+   <div class="panel-bottom">✦ Small steps. Measurable progress.</div>
+  </div>
+ </div>
+</section>
+<section class="feature-grid row g-3 pb-5">
+ <div class="col-md-4"><div class="feature-card"><div class="feature-icon">⌕</div><h5>Resume intelligence</h5><p>Extract skills from your resume text and understand your current strengths.</p></div></div>
+ <div class="col-md-4"><div class="feature-card"><div class="feature-icon">◎</div><h5>Smart role matching</h5><p>Compare your skill set with job requirements and see a clear match score.</p></div></div>
+ <div class="col-md-4"><div class="feature-card"><div class="feature-icon">↗</div><h5>Skill-gap roadmap</h5><p>Find missing skills and access curated learning resources to improve.</p></div></div>
+</section>
+{% endblock %}
